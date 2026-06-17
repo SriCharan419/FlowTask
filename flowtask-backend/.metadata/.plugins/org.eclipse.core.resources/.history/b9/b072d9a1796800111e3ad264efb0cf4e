@@ -1,0 +1,5 @@
+package com.flowtask.security;
+
+public class JwtService {
+
+}

@@ -1,0 +1,5 @@
+package com.flowtask.exception;
+
+public class GlobalExceptionHandler {
+
+}

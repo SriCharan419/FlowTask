@@ -1,0 +1,31 @@
+package com.flowtask.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.flowtask.model.User;
+import com.flowtask.repository.UserRepository;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User saveUser(User user) {
+
+        System.out.println("Saving User: " + user.getName());
+
+        User savedUser = userRepository.save(user);
+
+        System.out.println("Saved User ID: " + savedUser.getId());
+
+        return savedUser;
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}

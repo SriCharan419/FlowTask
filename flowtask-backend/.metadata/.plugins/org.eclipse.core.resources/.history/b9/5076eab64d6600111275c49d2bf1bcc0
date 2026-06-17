@@ -1,0 +1,5 @@
+package com.flowtask.model;
+
+public class Role {
+
+}

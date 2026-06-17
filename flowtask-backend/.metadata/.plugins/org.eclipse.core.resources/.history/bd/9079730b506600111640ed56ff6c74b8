@@ -1,0 +1,37 @@
+package com.flowtask.model;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.Data;
+
+@Data
+@Document(collection = "projects")
+public class Project {
+
+    @Id
+    private String id;
+
+    private String projectName;
+
+    private String description;
+
+    private String managerId;
+
+    private String managerName;
+
+    private String status;
+
+    private String priority;
+
+    private Integer progress;
+
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    private LocalDateTime createdAt;
+}

@@ -1,0 +1,11 @@
+import API_URL from "./api";
+
+export async function getTasks() {
+
+    const response =
+        await fetch(
+            `${API_URL}/api/tasks`
+        );
+
+    return response.json();
+}

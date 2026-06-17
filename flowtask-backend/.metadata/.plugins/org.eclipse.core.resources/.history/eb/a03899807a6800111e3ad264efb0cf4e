@@ -1,0 +1,57 @@
+package com.flowtask.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.flowtask.dto.DashboardStats;
+import com.flowtask.repository.ProjectRepository;
+import com.flowtask.repository.RoleRepository;
+import com.flowtask.repository.TaskRepository;
+import com.flowtask.repository.UserRepository;
+
+@Service
+public class DashboardService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private RoleRepository roleRepository;
+
+    @Autowired
+    private ProjectRepository projectRepository;
+
+    @Autowired
+    private TaskRepository taskRepository;
+
+    public DashboardStats getDashboardStats() {
+
+        DashboardStats stats = new DashboardStats();
+
+        stats.setTotalUsers(
+                userRepository.count());
+
+        stats.setTotalRoles(
+                roleRepository.count());
+
+        stats.setTotalProjects(
+                projectRepository.count());
+
+        stats.setTotalTasks(
+                taskRepository.count());
+
+        stats.setCompletedProjects(
+                projectRepository.countByStatus("COMPLETED"));
+
+        stats.setActiveProjects(
+                projectRepository.countByStatus("IN_PROGRESS"));
+
+        stats.setPendingTasks(
+                taskRepository.countByStatus("PENDING"));
+
+        stats.setCompletedTasks(
+                taskRepository.countByStatus("COMPLETED"));
+
+        return stats;
+    }
+}

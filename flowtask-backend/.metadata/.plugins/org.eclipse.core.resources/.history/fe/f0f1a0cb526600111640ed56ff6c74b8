@@ -1,0 +1,5 @@
+package com.flowtask.dto;
+
+public class DashboardStats {
+
+}

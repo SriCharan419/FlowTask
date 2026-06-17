@@ -1,0 +1,21 @@
+package com.flowtask.dto;
+
+import lombok.Data;
+
+@Data
+public class DashboardOverview {
+
+    private long totalUsers;
+
+    private long totalProjects;
+
+    private long totalTasks;
+
+    private long completedTasks;
+
+    private long pendingTasks;
+
+    private double taskCompletionPercentage;
+
+    private double projectCompletionPercentage;
+}

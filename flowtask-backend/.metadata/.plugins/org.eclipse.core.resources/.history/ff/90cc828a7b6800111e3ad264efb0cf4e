@@ -1,0 +1,80 @@
+package com.flowtask.controller;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.flowtask.model.Task;
+import com.flowtask.service.TaskService;
+
+@RestController
+@RequestMapping("/api/tasks")
+@CrossOrigin("*")
+public class TaskController {
+
+    @Autowired
+    private TaskService taskService;
+
+    @PostMapping
+    public Task createTask(@RequestBody Task task) {
+
+        task.setCreatedAt(LocalDateTime.now());
+
+        return taskService.createTask(task);
+    }
+
+    @GetMapping
+    public List<Task> getAllTasks() {
+
+        return taskService.getAllTasks();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Task> getTaskById(
+            @PathVariable String id) {
+
+        return taskService.getTaskById(id);
+    }
+
+    @GetMapping("/project/{projectId}")
+    public List<Task> getProjectTasks(
+            @PathVariable String projectId) {
+
+        return taskService.getTasksByProject(projectId);
+    }
+
+    @GetMapping("/employee/{employeeId}")
+    public List<Task> getEmployeeTasks(
+            @PathVariable String employeeId) {
+
+        return taskService.getTasksByEmployee(employeeId);
+    }
+
+    @PutMapping("/{id}")
+    public Task updateTask(
+            @PathVariable String id,
+            @RequestBody Task task) {
+
+        return taskService.updateTask(id, task);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteTask(
+            @PathVariable String id) {
+
+        taskService.deleteTask(id);
+
+        return "Task Deleted Successfully";
+    }
+    
+    @GetMapping("/search")
+    public List<Task> searchTasks(
+            @RequestParam String name) {
+
+        return taskRepository
+                .findByTaskNameContainingIgnoreCase(name);
+    }
+}

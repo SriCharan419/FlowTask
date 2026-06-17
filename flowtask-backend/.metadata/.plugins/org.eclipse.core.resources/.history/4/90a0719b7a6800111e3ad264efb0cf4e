@@ -1,0 +1,28 @@
+package com.flowtask.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.flowtask.dto.DashboardStats;
+import com.flowtask.service.DashboardService;
+
+@RestController
+@RequestMapping("/api/dashboard")
+@CrossOrigin("*")
+public class DashboardController {
+
+    @Autowired
+    private DashboardService dashboardService;
+
+    @GetMapping("/stats")
+    public DashboardStats getDashboardStats() {
+
+        return dashboardService.getDashboardStats();
+    }
+    
+    @GetMapping("/overview")
+    public DashboardOverview getOverview() {
+
+        return dashboardService.getOverview();
+    }
+}

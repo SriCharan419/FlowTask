@@ -1,0 +1,10 @@
+package com.flowtask.repository;
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import com.flowtask.model.Project;
+
+public interface ProjectRepository
+        extends MongoRepository<Project, String> {
+
+}
